@@ -18,3 +18,6 @@ report/maintained/
 **/*.quarto_ipynb
 
 .DS_Store
+
+# Rendering README.qmd writes the report here too; the tracked copy is report/.
+/barari_etal_2024_report.pdf
