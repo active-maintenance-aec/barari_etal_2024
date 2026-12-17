@@ -7,6 +7,15 @@ format:
     toc: true
   pdf:
     output-file: barari_etal_2024_report.pdf
+    # Long file names in inline code have no break points, so they ran past the margin:
+    # allow a line break after every underscore, and let URLs break anywhere.
+    include-in-header:
+      text: |
+        \usepackage{xurl}
+        \let\oldunderscore\_
+        \renewcommand{\_}{\oldunderscore\allowbreak}
+        \usepackage{fvextra}
+        \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
     toc: true
     number-sections: true
     keep-tex: false
@@ -343,7 +352,7 @@ scripts <- tibble::tribble(
   "text_sample_and_weighting.R", "output/text_sample_and_weighting.csv"
 )
 k <- kable(scripts, booktabs = TRUE, caption = "Maintained rewrite scripts")
-styled(k)
+styled(k, 2, "7.5cm")
 ```
 
 `table_a1_demographics.R` has no counterpart in the deposit. It collapses the deposited response options into the categories Table A.1 prints (five race categories, four education bands, approve against disapprove) and computes weighted and unweighted shares on the full-sample denominator. That denominator is why the published Gender and Biden approval columns fall short of 100: a third gender option and a "no answer" on approval sit in it without appearing on the page.
